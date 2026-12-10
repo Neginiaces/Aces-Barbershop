@@ -322,44 +322,6 @@ function initRichMotion() {
     });
   });
 
-  /* ---- Stats + counters ---- */
-  const statsGrid = document.querySelector('.stats-grid');
-  if (statsGrid) {
-    gsap.from('.stat-item', {
-      scrollTrigger: {
-        trigger: statsGrid,
-        start: 'top 80%',
-        once: true,
-        onEnter: () => animateCounters(),
-      },
-      opacity: 0,
-      y: 40,
-      scale: 0.96,
-      duration: 0.75,
-      stagger: 0.1,
-      ease: 'power3.out',
-    });
-  }
-
-  function animateCounters() {
-    document.querySelectorAll('.stat-number').forEach((el) => {
-      const target = parseInt(el.dataset.target, 10);
-      const suffix = el.dataset.suffix || '';
-      const obj = { val: 0 };
-      gsap.to(obj, {
-        val: target,
-        duration: 1.8,
-        ease: 'power2.out',
-        onUpdate: () => {
-          el.textContent = Math.floor(obj.val).toLocaleString('en-CA') + suffix;
-        },
-        onComplete: () => {
-          el.textContent = target.toLocaleString('en-CA') + suffix;
-        },
-      });
-    });
-  }
-
   /* ---- Staggered card grids ---- */
   const staggerGroups = [
     { sel: '.services-grid', child: '.service-card' },

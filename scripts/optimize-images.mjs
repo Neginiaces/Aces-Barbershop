@@ -9,6 +9,7 @@ const outRoot = path.resolve('assets-optimized');
 const rules = [
   { file: 'brand/menace-logo.png', maxWidth: 877, png: true },
   { file: 'brand/aces-logo.png', maxWidth: 816, png: true },
+  { file: 'brand/aces-hero-logo.png', maxWidth: 1400, png: true },
   { file: 'hero/shop-2.jpg', maxWidth: 1200, quality: 82 },
   { file: 'hero/shop-1.jpg', maxWidth: 1200, quality: 82 },
   { file: 'hero/portrait-1.jpg', maxWidth: 900, quality: 82 },

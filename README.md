@@ -26,7 +26,7 @@ Open http://localhost:8080
 | Barber  | Setmore |
 |---------|---------|
 | AR      | https://arthemenace.setmore.com/ |
-| Negini  | https://neginiaces.setmore.com/negini |
+| Negini  | https://neginiaces.setmore.com/ |
 | Anthony | https://antaces.setmore.com/ |
 | Saif    | https://1acesbarbershopsaifblendz.setmore.com/ |
 | Rowan   | https://cutzbyrowan.setmore.com/ |
