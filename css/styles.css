@@ -17,10 +17,7 @@
   --army-light: #2f6a45;
   --army-mid: #1a5c31;
   --army-dark: #062e14;
-  --promo-height: 2.75rem;
-  --promo-slide-count: 3;
-  --promo-slide-duration: 5s;
-  --promo-cycle: calc(var(--promo-slide-count) * var(--promo-slide-duration));
+  --promo-height: 3.25rem;
 
   --bg-primary: var(--white);
   --bg-secondary: var(--apple-gray);
@@ -91,18 +88,6 @@ html {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
-  }
-
-  .promo-banner__slide {
-    animation: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transform: none !important;
-  }
-
-  .promo-banner__slide:first-child {
-    opacity: 1 !important;
-    visibility: visible !important;
   }
 
   .barber-pole__stripes {
@@ -376,86 +361,49 @@ address {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-block: 0.625rem;
+  padding-inline: 1rem;
   background: var(--army);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(0.8125rem, 2.4vw, 0.9375rem);
-  letter-spacing: 0.02em;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
   text-align: center;
+  text-shadow: none;
+  filter: none;
+  transform: none;
+  will-change: auto;
   overflow: hidden;
 }
 
-.promo-banner__viewport {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.promo-banner__slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.promo-banner__text {
   margin: 0;
-  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
-  line-height: 1.25;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  pointer-events: none;
-  animation: promo-carousel var(--promo-cycle) var(--ease-out) infinite;
-  will-change: opacity, transform;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: none;
+  filter: none;
+  transform: none;
+  will-change: auto;
 }
 
-.promo-banner__slide:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.promo-banner__slide:nth-child(2) {
-  animation-delay: calc(-2 * var(--promo-slide-duration));
-}
-
-.promo-banner__slide:nth-child(3) {
-  animation-delay: calc(-1 * var(--promo-slide-duration));
-}
-
-@keyframes promo-carousel {
-  0% {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-  }
-
-  3% {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  30% {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  33.33% {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-  }
-
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-  }
+.promo-banner__price {
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: baseline;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --promo-height: 2.125rem;
+    --promo-height: 3.75rem;
+  }
+
+  .promo-banner {
+    padding-block: 0.75rem;
+    font-size: 1.625rem;
   }
 }
 
@@ -1098,6 +1046,22 @@ address {
 
 .team-photo--adoom {
   object-position: 42% 38%;
+}
+
+.team-photo--saif {
+  object-position: 45% 25%;
+}
+
+.team-photo--anthony {
+  object-position: 45% 20%;
+}
+
+.team-photo--zy {
+  object-position: 48% 28%;
+}
+
+.team-photo--rowan {
+  object-position: 55% 28%;
 }
 
 .team-card h3 {

@@ -278,13 +278,7 @@ function initHeroEntrance() {
 }
 
 function initRichMotion() {
-  /* ---- Page enter: promo + header ---- */
-  gsap.from('.promo-banner', {
-    y: -40,
-    duration: 0.85,
-    ease: 'power3.out',
-  });
-
+  /* ---- Page enter: header ---- */
   gsap.from('.site-header', {
     y: -24,
     opacity: 0,
