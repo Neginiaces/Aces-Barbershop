@@ -1045,7 +1045,7 @@ address {
 }
 
 .team-photo--adoom {
-  object-position: 42% 38%;
+  object-position: 50% 25%;
 }
 
 .team-photo--saif {
@@ -1062,6 +1062,10 @@ address {
 
 .team-photo--rowan {
   object-position: 55% 28%;
+}
+
+.team-photo--daniel {
+  object-position: 52% 28%;
 }
 
 .team-card h3 {
