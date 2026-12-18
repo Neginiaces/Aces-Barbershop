@@ -39,12 +39,22 @@ window.setTimeout(() => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+function cssLengthToPx(value) {
+  const raw = String(value).trim();
+  const amount = parseFloat(raw);
+  if (!Number.isFinite(amount)) return 0;
+  if (raw.endsWith('rem') || raw.endsWith('em')) {
+    const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    return amount * root;
+  }
+  return amount;
+}
+
 function headerOffset() {
-  return (
-    (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64) +
-    (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--promo-height')) || 34) +
-    12
-  );
+  const styles = getComputedStyle(document.documentElement);
+  const header = cssLengthToPx(styles.getPropertyValue('--header-height')) || 64;
+  const promo = cssLengthToPx(styles.getPropertyValue('--promo-height')) || 52;
+  return header + promo + 12;
 }
 
 /* ------------------------------------------------------------------
@@ -99,26 +109,92 @@ if (header) {
   onScroll();
 }
 
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+function isHomePage() {
+  const path = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+  return path === '';
+}
+
+function scrollToY(top) {
+  const y = Math.max(0, top);
+  if (prefersReducedMotion) window.scrollTo(0, y);
+  else window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+function scrollToTarget(target) {
+  scrollToY(target.getBoundingClientRect().top + window.scrollY - headerOffset());
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
+
+document.querySelectorAll('a[href^="#"], a[href^="/#"], a[data-nav="home"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
-    const targetId = anchor.getAttribute('href');
-    if (targetId === '#') return;
-    const target = document.querySelector(targetId);
+    if (anchor.target === '_blank') return;
+
+    const href = anchor.getAttribute('href') || '';
+    const onHome = isHomePage();
+    const isHomeLink = anchor.dataset.nav === 'home' || href === '/' || href === '/#';
+
+    if (isHomeLink) {
+      if (!onHome) return;
+      e.preventDefault();
+      closeNav();
+      scrollToY(0);
+      const main = document.getElementById('main');
+      if (main) {
+        if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+      return;
+    }
+
+    let hash = '';
+    if (href.startsWith('#')) hash = href;
+    else if (href.startsWith('/#')) hash = href.slice(1);
+
+    if (!hash || hash === '#') return;
+    if (href.startsWith('/#') && !onHome) return;
+
+    const target = document.querySelector(hash);
     if (!target) return;
 
     e.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
-
-    if (prefersReducedMotion) {
-      window.scrollTo(0, top);
-    } else {
-      window.scrollTo({ top, behavior: 'smooth' });
+    closeNav();
+    scrollToTarget(target);
+    if (href.startsWith('/#') || anchor.closest('.site-nav, .header-end')) {
+      history.replaceState(null, '', `/${hash}`);
     }
-
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
   });
 });
+
+const spyMap = [
+  { id: 'team', key: 'barbers' },
+  { id: 'services', key: 'services' },
+];
+
+function updateActiveNav() {
+  if (!document.getElementById('services')) return;
+  const links = document.querySelectorAll('.nav-list a[data-nav]');
+  if (!links.length) return;
+
+  const marker = window.scrollY + headerOffset();
+  let current = 'home';
+  spyMap.forEach(({ id, key }) => {
+    const section = document.getElementById(id);
+    if (section && section.offsetTop <= marker) current = key;
+  });
+
+  links.forEach((link) => {
+    if (link.dataset.nav === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+if (document.getElementById('services')) {
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  updateActiveNav();
+}
 
 /* ------------------------------------------------------------------
    FAQ
@@ -288,16 +364,21 @@ function initRichMotion() {
   });
 
   /* ---- Desktop nav links ---- */
-  const navLinks = document.querySelectorAll('.nav-list a');
+  const navLinks = document.querySelectorAll('.site-nav .nav-list a');
   if (navLinks.length && window.matchMedia('(min-width: 64rem)').matches) {
-    gsap.from(navLinks, {
-      opacity: 0,
-      y: -10,
-      duration: 0.55,
-      stagger: 0.05,
-      delay: 0.35,
-      ease: 'power2.out',
-    });
+    gsap.fromTo(
+      navLinks,
+      { opacity: 0, y: -10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.55,
+        stagger: 0.05,
+        delay: 0.35,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+      }
+    );
   }
 
   /* ---- Hero entrance (GSAP context) ---- */
@@ -305,6 +386,7 @@ function initRichMotion() {
 
   /* ---- Section headers ---- */
   gsap.utils.toArray('.section-header').forEach((headerEl) => {
+    if (headerEl.closest('.home-join')) return;
     const parts = headerEl.querySelectorAll('.section-eyebrow, .section-title, .section-desc');
     gsap.from(parts, {
       scrollTrigger: { trigger: headerEl, start: 'top 85%', once: true },
@@ -324,6 +406,7 @@ function initRichMotion() {
     { sel: '.shop-grid', child: '.shop-item' },
     { sel: '.faq-list', child: '.faq-item' },
     { sel: '.contact-info', child: '.contact-card' },
+    { sel: '.join-reasons__grid', child: '.join-reason' },
   ];
 
   staggerGroups.forEach(({ sel, child }) => {
@@ -433,6 +516,38 @@ function initRichMotion() {
     });
   }
 
+  const joinHero = document.querySelector('.join-hero');
+  if (joinHero) {
+    const copy = joinHero.querySelectorAll('.join-hero__copy > *');
+    const applyButton = joinHero.querySelector('.join-hero__copy > .btn');
+    const shots = joinHero.querySelectorAll('.join-mosaic figure');
+    if (applyButton) applyButton.style.transition = 'none';
+    if (copy.length) {
+      gsap.fromTo(copy, { opacity: 0, y: 28 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power3.out',
+        delay: 0.12,
+        clearProps: 'opacity,transform',
+        onComplete: () => {
+          if (applyButton) applyButton.style.transition = '';
+        },
+      });
+    }
+    if (shots.length) {
+      gsap.from(shots, {
+        opacity: 0,
+        y: 32,
+        duration: 1,
+        stagger: 0.12,
+        ease: 'power3.out',
+        delay: 0.2,
+      });
+    }
+  }
+
   /* ---- Footer ---- */
   const footer = document.querySelector('.site-footer');
   if (footer) {
@@ -461,9 +576,41 @@ function initRichMotion() {
     });
   }
 
+  const homeJoin = document.querySelector('.home-join');
+  if (homeJoin) {
+    const parts = homeJoin.querySelectorAll('.section-eyebrow, .section-title, .section-desc');
+    const applyButton = homeJoin.querySelector('.home-join__copy > .btn');
+    if (applyButton) applyButton.style.transition = 'none';
+    if (parts.length) {
+      gsap.fromTo(parts, { opacity: 0, y: 28 }, {
+        scrollTrigger: { trigger: homeJoin, start: 'top 85%', once: true },
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+      });
+    }
+    if (applyButton) {
+      gsap.fromTo(applyButton, { opacity: 0, y: 20 }, {
+        scrollTrigger: { trigger: homeJoin, start: 'top 85%', once: true },
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        delay: 0.28,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        onComplete: () => {
+          applyButton.style.transition = '';
+        },
+      });
+    }
+  }
+
   /* ---- Soft section fade as they enter ---- */
   gsap.utils.toArray('.section').forEach((section) => {
-    if (section.classList.contains('hero')) return;
+    if (section.classList.contains('hero') || section.classList.contains('join-hero') || section.classList.contains('home-join')) return;
     gsap.from(section, {
       scrollTrigger: { trigger: section, start: 'top 92%', once: true },
       opacity: 0.35,
@@ -473,7 +620,7 @@ function initRichMotion() {
   });
 
   /* ---- Hover lift (Motion) ---- */
-  document.querySelectorAll('.service-card, .team-card, .testimonial, .shop-item, .contact-card').forEach((card) => {
+  document.querySelectorAll('.service-card, .team-card, .testimonial, .shop-item, .contact-card, .join-reason').forEach((card) => {
     hover(card, (el) => {
       animate(el, { y: -5, scale: 1.012 }, { duration: 0.38, easing: easeOut });
       return () => animate(el, { y: 0, scale: 1 }, { duration: 0.42, easing: easeOut });

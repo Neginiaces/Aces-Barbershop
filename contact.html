@@ -126,7 +126,7 @@
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="dns-prefetch" href="https://maps.google.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261210promo4">
+  <link rel="stylesheet" href="css/styles.css?v=20261218nomerch">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/brand/aces-logo.png">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -135,34 +135,33 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="promo-banner" role="region" aria-label="Announcements">
-    <p class="promo-banner__text">WALK-IN HAIRCUTS <span class="promo-banner__price">$20</span></p>
+    <p class="promo-banner__text"><span class="promo-banner__price">$20</span> WALK-IN HAIRCUTS</p>
   </div>
 
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="/" class="logo" aria-label="Aces Barbershop by Menace — Home">
-        <img class="logo-emblem" src="assets/brand/aces-emblem.png" alt="" width="310" height="335" aria-hidden="true" decoding="async">
         <span class="logo-ace">ACES</span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
       <nav id="site-nav" class="site-nav" role="navigation" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#team">Team</a></li>
-          <li><a href="/#testimonials">Reviews</a></li>
-          <li><a href="/#team">Book</a></li>
-          <li><a href="/#faq">FAQ</a></li>
-          <li><a href="/contact" aria-current="page">Contact</a></li>
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/#team" data-nav="barbers">Barbers</a></li>
+          <li><a href="/#services" data-nav="services">Services</a></li>
+          <li><a href="/join">Join the Team</a></li>
         </ul>
-        <a href="/#team" class="btn btn-gold nav-cta">Book Now</a>
+        <a href="/#team" class="btn btn-gold nav-cta nav-cta--menu">Book Now</a>
       </nav>
+
+      <div class="header-end">
+        <a href="/#team" class="btn btn-gold nav-cta header-book">Book Now</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -286,9 +285,10 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <h3>Quick Links</h3>
         <ul>
-          <li><a href="/#services">Services</a></li>
           <li><a href="/#team">Team</a></li>
+          <li><a href="/#services">Services</a></li>
           <li><a href="/#team">Book Online</a></li>
+          <li><a href="/join">Join the Team</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
@@ -316,6 +316,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261217nav4"></script>
 </body>
 </html>

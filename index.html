@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="dns-prefetch" href="https://maps.google.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261210promo4">
+  <link rel="stylesheet" href="css/styles.css?v=20261218nomerch">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/brand/aces-logo.png">
   <link rel="preload" href="assets/brand/aces-hero-logo.png" as="image" fetchpriority="high">
@@ -288,7 +288,7 @@
         "name": "How much is a men's haircut in Keswick?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Walk-in men's haircuts start at $20. Appointments are $30. Haircut and beard services start at $30 walk-in or $40 by appointment."
+          "text": "Walk-in men's haircuts start at $20. Haircut and beard services start at $30 walk-in."
         }
       },
       {
@@ -307,34 +307,33 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="promo-banner" role="region" aria-label="Announcements">
-    <p class="promo-banner__text">WALK-IN HAIRCUTS <span class="promo-banner__price">$20</span></p>
+    <p class="promo-banner__text"><span class="promo-banner__price">$20</span> WALK-IN HAIRCUTS</p>
   </div>
 
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="/" class="logo" aria-label="Aces Barbershop by Menace — Home">
-        <img class="logo-emblem" src="assets/brand/aces-emblem.png" alt="" width="310" height="335" aria-hidden="true" decoding="async">
         <span class="logo-ace">ACES</span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
       <nav id="site-nav" class="site-nav" role="navigation" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#testimonials">Reviews</a></li>
-          <li><a href="#team">Book</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="/" data-nav="home" aria-current="true">Home</a></li>
+          <li><a href="/#team" data-nav="barbers">Barbers</a></li>
+          <li><a href="/#services" data-nav="services">Services</a></li>
+          <li><a href="/join">Join the Team</a></li>
         </ul>
-        <a href="#team" class="btn btn-gold nav-cta">Book Now</a>
+        <a href="/#team" class="btn btn-gold nav-cta nav-cta--menu">Book Now</a>
       </nav>
+
+      <div class="header-end">
+        <a href="/#team" class="btn btn-gold nav-cta header-book">Book Now</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -362,52 +361,6 @@
         <div class="hero-actions hero-cta">
           <a href="#team" class="btn btn-gold btn-lg" data-hero-animate>Book Your Barber</a>
           <a href="#services" class="btn btn-glass btn-lg" data-hero-animate>View Services</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="services section" aria-label="Our Services">
-      <div class="container">
-        <div class="services-grid">
-          <article class="service-card glass-panel">
-            <div class="service-image-wrap">
-              <img
-                class="service-image"
-                src="assets/shop/cap.jpg"
-                alt="Menace army green cap — Aces Barbershop grooming product"
-                width="600"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <h3>Haircut</h3>
-            <p>Classic or modern cuts tailored to your style.</p>
-            <div class="service-pricing">
-              <span class="service-price">Appointment $30</span>
-            </div>
-            <a href="#team" class="btn btn-glass btn-sm">Book Now</a>
-          </article>
-          <article class="service-card glass-panel">
-            <div class="service-image-wrap">
-              <img
-                class="service-image"
-                src="assets/shop/spray.png"
-                alt="Menace grooming spray — Aces Barbershop product"
-                width="600"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <h3>Haircut &amp; Beard</h3>
-            <p>Complete grooming for a polished, cohesive look.</p>
-            <div class="service-pricing">
-              <span class="service-price">Appointment $40</span>
-            </div>
-            <a href="#team" class="btn btn-glass btn-sm">Book Now</a>
-          </article>
         </div>
       </div>
     </section>
@@ -489,6 +442,59 @@
         </div>
       </div>
     </section>
+
+    <!-- Join the team -->
+    <section id="join-team" class="home-join section" aria-labelledby="home-join-heading">
+      <div class="container home-join__copy">
+        <header class="section-header">
+          <p class="section-eyebrow">Join the Team</p>
+          <h2 id="home-join-heading" class="section-title home-join__title">Your Chair.<br>Your Future.</h2>
+          <p class="section-desc">Build your clientele. Master your craft. Become part of ACES.</p>
+        </header>
+        <a href="/join#apply" class="btn btn-gold btn-lg">Apply Now</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services section" aria-label="Our Services">
+      <div class="container">
+        <div class="services-grid">
+          <article class="service-card glass-panel">
+            <div class="service-image-wrap">
+              <img
+                class="service-image"
+                src="assets/shop/cap.jpg"
+                alt="Menace army green cap — Aces Barbershop grooming product"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <h3>Haircut</h3>
+            <p>Classic or modern cuts tailored to your style.</p>
+            <a href="#team" class="btn btn-glass btn-sm">Book Now</a>
+          </article>
+          <article class="service-card glass-panel">
+            <div class="service-image-wrap">
+              <img
+                class="service-image"
+                src="assets/shop/spray.png"
+                alt="Menace grooming spray — Aces Barbershop product"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <h3>Haircut &amp; Beard</h3>
+            <p>Complete grooming for a polished, cohesive look.</p>
+            <a href="#team" class="btn btn-glass btn-sm">Book Now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
 
     <!-- About -->
     <section id="about" class="about section" aria-labelledby="about-heading">
@@ -633,7 +639,7 @@
               </button>
             </h3>
             <div id="faq-7" class="faq-answer" role="region" aria-labelledby="faq-q7" hidden>
-              <p>Walk-in men's haircuts start at $20. Appointments are $30. Haircut and beard services start at $30 walk-in or $40 by appointment.</p>
+              <p>Walk-in men's haircuts start at $20. Haircut and beard services start at $30 walk-in.</p>
             </div>
           </div>
           <div class="faq-item glass-panel">
@@ -650,6 +656,7 @@
         </div>
       </div>
     </section>
+
 
     <!-- Map -->
     <section class="map-preview section" aria-labelledby="map-heading">
@@ -689,9 +696,10 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <h3>Quick Links</h3>
         <ul>
-          <li><a href="#services">Services</a></li>
           <li><a href="#team">Team</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#team">Book Online</a></li>
+          <li><a href="/join">Join the Team</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
@@ -719,6 +727,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261218homejoin4"></script>
 </body>
 </html>
